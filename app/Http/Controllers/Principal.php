@@ -6,8 +6,24 @@ use Illuminate\Http\Request;
 
 class Principal extends Controller
 {
-    function principal(){
-        echo 'Página Principal';
+    function index(){
+       return view('pagina-principal');
+    }
+
+    
+}
+class Sobre extends Controller
+{
+    function sobre(){
+       return view('pagina-sobre');
+    }
+
+    
+}
+class Contato extends Controller
+{
+    function contato(){
+       return view('pagina-contato');
     }
 
     

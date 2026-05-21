@@ -15,6 +15,39 @@ use App\Http\Middleware\LogAcessoMiddleware;
 
 Route::get('/', [App\Http\Controllers\Principal::class, 'principal']);
 
+Route::prefix('/aluno')->group(function(){
+    Route::get('/index', [App\Http\Controllers\AlunoController::class, 'index'])
+    ->name('aluno.index');
+
+    Route::post('/add', [App\Http\Controllers\AlunoController::class, 'add'])
+    ->name('aluno.add');
+}); 
 
 
 
+Route::prefix('/curso')->group(function(){
+
+    Route::get('/index',[CursoController::class,'index'])
+    ->name('curso.index');
+
+    Route::post('/add',[CursoController::class,'add'])
+    ->name('curso.add');
+
+});
+
+Route::prefix('/professor')->group(function(){
+
+    Route::get('/index',[ProfessorController::class,'index'])
+    ->name('professor.index');
+
+    Route::post('/add',[ProfessorController::class,'add'])
+    ->name('professor.add');
+
+
+    
+});
+
+
+
+php artisan make:model Curso -m
+php artisan make:model Professor -m

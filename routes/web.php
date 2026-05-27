@@ -27,27 +27,49 @@ Route::prefix('/aluno')->group(function(){
 
 Route::prefix('/curso')->group(function(){
 
-    Route::get('/index',[CursoController::class,'index'])
-    ->name('curso.index');
+    Route::get('/index',
+        [App\Http\Controllers\CursoController::class, 'index']
+    )->name('curso.index');
 
-    Route::post('/add',[CursoController::class,'add'])
-    ->name('curso.add');
+    Route::post('/add',
+        [App\Http\Controllers\CursoController::class, 'add']
+    )->name('curso.add');
 
 });
 
 Route::prefix('/professor')->group(function(){
 
-    Route::get('/index',[ProfessorController::class,'index'])
-    ->name('professor.index');
+    Route::get('/index',
+        [App\Http\Controllers\ProfessorController::class, 'index']
+    )->name('professor.index');
 
-    Route::post('/add',[ProfessorController::class,'add'])
-    ->name('professor.add');
+    Route::post('/add',
+        [App\Http\Controllers\ProfessorController::class, 'add']
+    )->name('professor.add');
 
-
-    
 });
 
 
+Route::prefix('/componente')->group(function(){
 
-php artisan make:model Curso -m
-php artisan make:model Professor -m
+    Route::get('/index',
+        [App\Http\Controllers\ComponenteController::class, 'index']
+    )->name('componente.index');
+
+    Route::post('/add',
+        [App\Http\Controllers\ComponenteController::class, 'add']
+    )->name('componente.add');
+
+});
+
+Route::prefix('/administrador')->group(function(){
+
+    Route::get('/index',
+        [App\Http\Controllers\AdministradorController::class, 'index']
+    )->name('administrador.index');
+
+    Route::post('/add',
+        [App\Http\Controllers\AdministradorController::class, 'add']
+    )->name('administrador.add');
+
+});

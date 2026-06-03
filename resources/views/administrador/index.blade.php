@@ -1,47 +1,43 @@
 <div>
-
     <form action="{{ route('administrador.add') }}" method="post">
-
         @csrf
-
-        <label>Nome</label>
-        <input type="text" name="nome">
-
-        <label>Email</label>
-        <input type="text" name="email">
-
-        <label>Telefone</label>
-        <input type="text" name="telefone">
-
-        <label>CPF</label>
-        <input type="text" name="cpf">
-
-        <label>Usuario</label>
-        <input type="text" name="usuario">
-
-        <label>Senha</label>
-        <input type="password" name="senha">
-
-        <label>Status</label>
-        <input type="text" name="status">
+        <label for="nome">Nome</label>
+        <input type="text" name="nome" id="nome">
 
         <button type="submit">Salvar</button>
 
         @isset($success)
             <h1>{{ $success }}</h1>
         @endisset
-
     </form>
 
-    @isset($administradores)
+    <table border="1">
+        <tr>
+            <td>Nome do Administrador</td>
+            <td colspan="2">Ações</td>
+        </tr>
 
-        @foreach($administradores as $administrador)
+        @isset($administradores)
+            @foreach($administradores as $administrador)
+                <tr>
+                    <td>
+                        <h3>{{ $administrador->nome }}</h3>
+                    </td>
 
-            <h3>{{ $administrador->nome }}</h3>
-            <h3>{{ $administrador->email }}</h3>
+                    <td>
+                        <form action="{{ route('administrador.remove', ['id' => $administrador->id]) }}" method="GET">
+                            <button type="submit">Remover</button>
+                        </form>
+                    </td>
 
-        @endforeach
+                    <td>
+                        <form action="{{ route('administrador.atualizar', ['id' => $administrador->id]) }}" method="GET">
+                            <button type="submit">Atualizar</button>
+                        </form>
+                    </td>
+                </tr>
+            @endforeach
+        @endisset
 
-    @endisset
-
+    </table>
 </div>
